@@ -28,4 +28,4 @@ EXPOSE 8080
 
 # El comando para ejecutar la aplicación
 # (Asegúrate que el nombre del .jar sea correcto)
-CMD ["java", "-jar", "target/personal-finance-api-0.0.1-SNAPSHOT.jar"]
+CMD ["java", "-jar", "target/gestor-deudas-0.0.1-SNAPSHOT.jar"]
