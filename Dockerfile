@@ -8,7 +8,12 @@ WORKDIR /app
 COPY .mvn/ .mvn
 COPY mvnw pom.xml ./
 
-# Opcional: descarga las dependencias primero para acelerar builds futuros
+# --- ¡SOLUCIÓN AQUÍ! ---
+# Añade permisos de ejecución al script mvnw
+RUN chmod +x ./mvnw
+# ------------------------
+
+# Opcional: descarga las dependencias primero
 # RUN ./mvnw dependency:go-offline
 
 # Copia el código fuente de tu aplicación
@@ -21,6 +26,6 @@ RUN ./mvnw package -DskipTests
 # Expone el puerto en el que corre Spring Boot
 EXPOSE 8080
 
-# El comando para ejecutar la aplicación cuando se inicie el contenedor
-# Asegúrate de que el nombre del .jar coincida con tu 'artifactId' en pom.xml
+# El comando para ejecutar la aplicación
+# (Asegúrate que el nombre del .jar sea correcto)
 CMD ["java", "-jar", "target/personal-finance-api-0.0.1-SNAPSHOT.jar"]
